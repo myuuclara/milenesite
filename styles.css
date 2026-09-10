@@ -660,6 +660,129 @@ address svg {
   color: var(--navy);
 }
 
+.section-course {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(380px, 1fr);
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
+}
+
+.course-copy {
+  max-width: 560px;
+}
+
+.course-copy .eyebrow {
+  color: var(--teal);
+}
+
+.course-copy p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+.course-feature-list {
+  display: grid;
+  gap: 12px;
+  margin: 26px 0;
+}
+
+.course-feature-list span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.course-feature-list svg {
+  width: 20px;
+  height: 20px;
+  color: var(--gold);
+}
+
+.course-actions-copy {
+  display: flex;
+  gap: 12px;
+}
+
+.course-actions-copy .button {
+  width: fit-content;
+}
+
+.course-form-wrap {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.course-card {
+  padding: 28px;
+}
+
+.course-card-head {
+  margin-bottom: 18px;
+}
+
+.course-card-head h3 {
+  color: var(--navy);
+}
+
+.course-label {
+  display: inline-grid;
+  min-width: 80px;
+  height: 34px;
+  align-items: center;
+  padding: 0 12px;
+  color: var(--navy);
+  background: var(--gold-soft);
+  border-radius: var(--radius);
+  border: 1px solid rgba(202, 168, 91, 0.45);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.course-form {
+  display: grid;
+  gap: 14px;
+}
+
+.course-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 780;
+}
+
+.course-form input {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 13px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.course-form button {
+  width: 100%;
+}
+
+.course-status {
+  min-height: 22px;
+  margin: 10px 0 0;
+  color: var(--teal);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
 .section-workbook {
   background: var(--navy);
   color: var(--white);
@@ -1092,6 +1215,14 @@ address span {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-copy {
+    max-width: none;
+  }
+
   .social-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1170,7 +1301,8 @@ address span {
   .about-grid,
   .workbook-grid,
   .contact-grid,
-  .faq-grid {
+  .faq-grid,
+  .course-grid {
     grid-template-columns: 1fr;
   }
 

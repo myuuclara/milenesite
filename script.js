@@ -4,6 +4,9 @@
   const navPanel = document.querySelector("[data-nav-panel]");
   const yearSlot = document.querySelector("[data-year]");
   const whatsappForm = document.querySelector("[data-whatsapp-form]");
+  const courseForm = document.querySelector("[data-course-form]");
+  const courseStatus = document.querySelector("[data-course-status]");
+  const courseStorageKey = "milene-course-inscricoes";
 
   if (window.lucide) {
     window.lucide.createIcons();
@@ -38,6 +41,67 @@
       if (event.key === "Escape") {
         closeMenu();
       }
+    });
+  }
+
+  function readCourseInscricoes() {
+    try {
+      const data = JSON.parse(localStorage.getItem(courseStorageKey) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveCourseInscricoes(data) {
+    localStorage.setItem(courseStorageKey, JSON.stringify(data));
+  }
+
+  if (courseForm) {
+    courseForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const formData = new FormData(courseForm);
+      const nome = String(formData.get("nome") || "").trim();
+      const email = String(formData.get("email") || "").trim();
+      const telefone = String(formData.get("telefone") || "").trim();
+
+      if (!nome || !email || !telefone) {
+        if (courseStatus) {
+          courseStatus.textContent = "Preencha nome, e-mail e WhatsApp.";
+        }
+        return;
+      }
+
+      const inscricoes = readCourseInscricoes();
+      const inscricao = {
+        nome,
+        email,
+        telefone,
+        curso: "Curso de leitura e escrita",
+        data: new Date().toISOString()
+      };
+
+      inscricoes.push(inscricao);
+      saveCourseInscricoes(inscricoes);
+
+      if (courseStatus) {
+        courseStatus.textContent = `Inscrição registrada para ${nome}.`;
+      }
+
+      const lines = [
+        "Olá, Milene! Quero confirmar a inscrição no curso.",
+        "",
+        `Nome: ${nome}`,
+        `E-mail: ${email}`,
+        `Curso: Curso de leitura e escrita`,
+        `WhatsApp: ${telefone}`
+      ];
+
+      const url = `https://api.whatsapp.com/send/?phone=${phoneNumber}&text=${encodeURIComponent(lines.join("\n"))}&type=phone_number&app_absent=0&utm_source=ig`;
+      window.open(url, "_blank", "noopener");
+
+      courseForm.reset();
     });
   }
 
